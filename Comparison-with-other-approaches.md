@@ -178,12 +178,4 @@ away from the image."*
 | **Maybe salvage** | `Envelope` and subclasses (small and self-contained); `PluckedSound` and `FMSound` as reference algorithms only; `MIDIPianoKeyboardMorph` until it is replaced |
 | **Remove** | Output path (`SoundPlayer`, `SoundDriver`, `SoundSink`, `SoundSource`, `BaseSoundSystem`, `SoundRecorder`, `SoundInputStream`, `Null*`); codecs, `CompressedSoundData` and `FWT`; `SunAudioFileWriter`, `AIFFFileReader`; the `SoundBuffer` 16-bit model; the `AbstractSound` hierarchy and its demo/library methods; nearly all of SoundMorphicUserInterface |
 
-## 6. Suggested direction
-
-Make **pharo-sound** contain only:
-
-- `PortMidiDemo` (MIDI over uFFI)
-- an extracted `FFT` package
-
-Then delete `Sound` and `SoundMorphicUserInterface`, rewriting the piano-keyboard
-morph first so PortMidiDemo keeps working.
+** Pharo can technically fill a buffer, but it brings nothing you don't already have. You'd accept 50–100 ms of delay, the risk of clicks during garbage collection, and a CPU budget of a few voices, to get a worse version of what Faust and ChucK already do in Phausto and Phuck. That's why the Squeak Sound package died: the design was reasonable in 1999, but it's a dead end now.**
